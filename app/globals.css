@@ -33,3 +33,75 @@ body{background:var(--paper);color:var(--ink)}button{font:600 13px 'DM Sans',san
 .global-search-results button span,.global-search-results p{font-size:10px;color:var(--muted);margin:0}
 .global-search-results p{padding:12px}
 @media(max-width:560px){.global-search-wrap{margin-top:0}.global-search{font-size:12px}}
+
+/* JULI HQ mobile polish — touch targets, narrow screens and safe areas */
+html{min-width:320px;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden}
+.app-shell,.main-content,.sidebar,.panel,.item-copy,.content-date-copy{min-width:0}
+img,svg,video{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+@media(max-width:800px){
+  .sidebar{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));border-right:0;border-bottom:1px solid var(--line)}
+  .brand{grid-template-columns:48px minmax(0,1fr);row-gap:1px}
+  .brand>span{font-size:9px;letter-spacing:.12em;line-height:1.25}
+  .brand h1{line-height:1.05}
+  .nav-group{min-width:0;margin:7px 0}
+  .nav-heading{font-size:9px;padding-bottom:5px}
+  .sidebar nav{gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scroll-snap-type:x proximity;padding:2px 1px 7px}
+  .nav-link{flex:0 0 auto;min-height:42px;scroll-snap-align:start}
+  .main-content{padding:20px max(14px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  .page-header{gap:10px;margin-bottom:17px}
+  .page-header h2{font-size:clamp(28px,8vw,36px);overflow-wrap:anywhere}
+  .header-right{max-width:100%;gap:6px}
+  .date-pill,.user-pill{max-width:100%;overflow-wrap:anywhere}
+  .panel{padding:16px;border-radius:16px}
+  .section-heading{align-items:flex-start;flex-wrap:wrap}
+  .section-heading h3,.welcome h3,.connection h3{overflow-wrap:anywhere}
+  .top-actions,.button-row{width:100%;align-items:stretch}
+  .top-actions button,.button-row button{flex:1 1 auto;min-height:42px}
+  .scope-switch{width:100%;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .scope-switch button{flex:1 0 auto;min-height:40px;padding:8px 12px}
+  .calendar-status{display:grid;grid-template-columns:1fr}
+  .calendar-status span{overflow-wrap:anywhere;border-radius:12px}
+  .global-search-results{max-height:min(50vh,340px)}
+}
+@media(max-width:560px){
+  .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .metric{min-width:0;padding:12px}
+  .metric strong{font-size:clamp(21px,6vw,27px);overflow-wrap:anywhere}
+  .metric small{display:block;line-height:1.45;overflow-wrap:anywhere}
+  .hero{padding:17px}
+  .hero h3{font-size:25px}
+  .dashboard-grid{gap:10px}
+  .task-row{grid-template-columns:18px minmax(0,1fr);gap:8px}
+  .task-row em{grid-column:2;justify-self:start}
+  .item-card{gap:13px}
+  .item-copy{width:100%;overflow-wrap:anywhere}
+  .item-copy h3{font-size:19px}
+  .item-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
+  .item-actions button{width:100%;min-height:42px;padding:9px 8px}
+  .form-grid{gap:12px}
+  .form-grid input,.form-grid select,.form-grid textarea,.vault-search,.global-search{font-size:16px;min-height:44px}
+  .form-grid textarea{min-height:96px}
+  .section-toolbar{gap:10px}
+  .section-toolbar>.top-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section-toolbar>.top-actions button:last-child{grid-column:1/-1}
+  .content-date-row{grid-template-columns:44px minmax(0,1fr);gap:9px}
+  .content-date{width:42px;height:46px}
+  .content-date-copy b{overflow-wrap:anywhere}
+  .content-date-row .item-actions{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .status-line{overflow-wrap:anywhere}
+  footer{font-size:12px;margin-top:22px}
+}
+@media(max-width:360px){
+  .main-content{padding-left:11px;padding-right:11px}
+  .panel{padding:13px}
+  .brand-mark{width:42px;height:42px}
+  .brand{grid-template-columns:42px minmax(0,1fr)}
+  .metric-grid{grid-template-columns:1fr 1fr}
+  .item-actions{grid-template-columns:1fr 1fr}
+  .section-toolbar>.top-actions{grid-template-columns:1fr}
+  .section-toolbar>.top-actions button:last-child{grid-column:auto}
+}
+@media(hover:none){button:hover{transform:none}}

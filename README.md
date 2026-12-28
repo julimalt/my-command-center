@@ -51,3 +51,7 @@ The app is branded **JULI HQ** with the exact astral compass logo supplied by th
 
 ## Official JULI HQ logo
 The app header, Next.js app icon, and installable PWA icons use the exact astral compass artwork supplied by the user. Assets: `public/juli-hq-logo.png`, `public/icon-192.png`, `public/icon-512.png`, and `app/icon.png`.
+
+## Mobile layout
+
+The interface includes responsive layouts for phone and tablet widths, horizontally scrollable navigation, touch-sized controls, safe-area spacing, and form text sizing to avoid automatic zoom on iOS. Validate on the actual target phone after deployment; browser/device rendering can vary.
