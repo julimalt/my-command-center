@@ -184,8 +184,16 @@ export default function Home() {
   const filteredProjects = projects.filter(p => scope === "All" || p.scope === scope || (!p.scope && (scope === "Work" ? p.area !== "Personal" : p.area === "Personal")));
   const finance = (allData.finances || []).filter(f => !f.archived); const sums = (currency: string) => { const rows = finance.filter(x => x.currency === currency && ["Income","Expense"].includes(x.kind)); const income = rows.filter(x=>x.kind === "Income").reduce((n,x)=>n+Number(x.amount||0),0); const expenses = rows.filter(x=>x.kind === "Expense").reduce((n,x)=>n+Number(x.amount||0),0); const expected = finance.filter(x=>x.currency===currency && ["Expected income","Upcoming payment"].includes(x.kind)).reduce((n,x)=>n+Number(x.amount||0),0); return {income,expenses,balance:income-expenses,expected}; };
   const arsSummary = sums("ARS"); const usdSummary = sums("USD");
-  const searchable = Object.entries(allData).flatMap(([collection, rows]) => rows.filter(row => !row.archived).map(row => ({ ...row, _collection: collection })));
-  const searchResults = globalSearch.trim() ? searchable.filter(row => Object.entries(row).filter(([key]) => !key.startsWith("_")).map(([, value]) => typeof value === "string" || typeof value === "number" ? String(value) : "").join(" ").toLowerCase().includes(globalSearch.toLowerCase())).slice(0, 12) : [];
+  type SearchResult = Item & { _collection: string; title?: string; description?: string; kind?: string; status?: string };
+  const searchable: SearchResult[] = Object.entries(allData).flatMap(([collection, rows]): SearchResult[] =>
+    rows.filter((row: Item) => !row.archived).map((row: Item): SearchResult => ({ ...row, _collection: collection }))
+  );
+  const searchResults: SearchResult[] = globalSearch.trim()
+    ? searchable.filter((row: SearchResult) => Object.entries(row)
+        .filter(([key]) => !key.startsWith("_"))
+        .map(([, value]) => typeof value === "string" || typeof value === "number" ? String(value) : "")
+        .join(" ").toLowerCase().includes(globalSearch.toLowerCase())).slice(0, 12)
+    : [];
   const sectionItems = items.filter(item => showArchived ? !!item.archived : !item.archived);
   const title = section === "overview" ? "A little space for big things." : section === "workHub" ? "Work Hub" : section === "calendar" ? "Calendar & meetings" : activeConfig?.title || "JULI HQ";
   const intro = section === "overview" ? "Your life and work, in one calm place." : section === "workHub" ? "Projects, next actions and the things you're waiting on." : section === "calendar" ? "Your personal and work schedules, side by side." : activeConfig?.intro || "";
