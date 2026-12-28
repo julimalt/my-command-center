@@ -24,10 +24,16 @@ export async function GET(request: NextRequest) {
     const results = await Promise.all(slots.map(async slot => {
       try {
         const calendar = await calendarFor(user.uid, slot);
+        const requestUrl = new URL(request.url);
+        const startParam = requestUrl.searchParams.get("start");
+        const endParam = requestUrl.searchParams.get("end");
+        const timeMin = startParam ? new Date(startParam).toISOString() : new Date().toISOString();
+        const timeMax = endParam ? new Date(endParam).toISOString() : undefined;
         const response = await calendar.events.list({
           calendarId: "primary",
-          timeMin: new Date().toISOString(),
-          maxResults: 30,
+          timeMin,
+          ...(timeMax ? { timeMax } : {}),
+          maxResults: 250,
           singleEvents: true,
           orderBy: "startTime"
         });
