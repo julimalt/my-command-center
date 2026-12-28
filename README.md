@@ -55,3 +55,8 @@ The app header, Next.js app icon, and installable PWA icons use the exact astral
 ## Mobile layout
 
 The interface includes responsive layouts for phone and tablet widths, horizontally scrollable navigation, touch-sized controls, safe-area spacing, and form text sizing to avoid automatic zoom on iOS. Validate on the actual target phone after deployment; browser/device rendering can vary.
+
+
+## Build fix included in this package
+
+`app/manifest.ts` declares PWA icon purposes as separate valid values (`any` and `maskable`). Do not combine them into the string `"any maskable"`; that value fails Next.js TypeScript validation.
