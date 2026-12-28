@@ -29,3 +29,9 @@ Esta actualización mejora la experiencia de uso sin cambiar el esquema de datos
 ## Validación
 
 Se verificó la transpilación sintáctica de los archivos TypeScript/TSX y la integridad del ZIP. No se pudo ejecutar un build completo de Next.js porque la instalación de dependencias agotó el tiempo disponible. El build de Vercel debe confirmarse después de subir los archivos.
+
+## Additional polish update
+- Added image lookup for books (Open Library), movies (Apple iTunes Search) and series (TVmaze). Select a returned cover/poster to save its image URL with the Personal item.
+- Added debt tracking with remaining balance, cumulative partial payments and payment history stored on the finance record.
+- Improved search icon visibility, content status spacing, banner contrast, Personal cover display and debt progress presentation.
+- The media lookup requires an internet connection when the user searches; selected image URLs are stored in Firestore with the Personal record.
