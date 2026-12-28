@@ -1,99 +1,58 @@
-# My Command Center — starter
+# My Command Center — expanded workspace
 
-A Next.js starter for a personal + business dashboard with two separate Google Calendar connections.
+This update adds working, user-specific CRUD screens for Goals, Daily tasks, Finances (ARS and USD kept separate), Projects, Habits and Weekly review. It preserves the existing Google sign-in and separate Personal / Work Google Calendar integration.
 
-## What is included
+## What's included
 
-- Next.js app shell using the wine / Ferrari red / hot pink / ivory palette.
 - Firebase Authentication sign-in.
-- Separate OAuth connection slots for `personal` and `work` Google accounts.
-- Google Calendar event listing from both connected accounts.
-- Create-event API for either calendar.
-- Refresh tokens encrypted with AES-256-GCM before being stored in Firestore.
-- Firebase Firestore rules that deny client access to calendar connection documents.
+- Separate Google Calendar OAuth connections for personal and work accounts.
+- Calendar event listing and basic event creation.
+- Goals with area, period, target date, progress and notes.
+- Daily tasks with date, priority, category, status and completion checkbox.
+- Finance transactions with income/expense, category, date and currency. ARS and USD balances are calculated separately; no exchange rate is assumed.
+- Projects with area, status, priority, target date, progress and next step.
+- Habits with frequency, target and category.
+- Weekly reviews with wins, challenges, learning, next-week priorities and wellbeing notes.
+- Per-user data stored in Firestore through authenticated server API routes.
+- User data is scoped by Firebase Authentication UID. The browser cannot directly read/write Firestore; API routes verify Firebase ID tokens and use Firebase Admin.
 
-## Important status
+## Important before uploading
 
-This is a starter foundation, not a finished production app. The calendar connection and event APIs need to be configured with your own Firebase and Google Cloud projects. The dashboard currently demonstrates calendar connections and event creation; goals, tasks, finance, projects, habits, reminders, editing/deleting events, and richer calendar views are the next development milestones.
+This is a functional first version of the workspace, not a fully audited production financial or calendar system. Test it with non-critical sample data first. It does not yet include recurring tasks, habit streak calculations, CSV export, budgets, exchange-rate conversion, attachments, notifications, or calendar event editing/deletion.
 
-## Requirements
+## Update the existing GitHub repository
 
-- Node.js 20+
-- A Firebase project
-- A Google Cloud project with Google Calendar API enabled
-- A Google OAuth 2.0 Web application client
-- A GitHub account and Vercel account for deployment
+1. Download and unzip this package.
+2. Open your existing GitHub repository in the browser.
+3. Upload the contents of this folder into the repository root, keeping the existing folder structure (`app`, `lib`).
+4. When GitHub asks whether to replace existing files, confirm replacement for the files included here. New file: `app/api/data/route.ts`.
+5. Do not upload `.env.local`, Firebase service-account JSON files, OAuth secrets, or any generated credentials.
+6. Commit the changes to the `main` branch. Vercel should start a new deployment automatically if GitHub integration is connected.
 
-## 1. Run locally
+## Files changed / added
 
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-```
+- `app/page.tsx`: real navigation and the six data sections.
+- `app/globals.css`: responsive forms, cards, finance summaries and navigation styling.
+- `app/api/data/route.ts`: authenticated GET/POST/PATCH/DELETE API for the allowed Firestore collections.
+- `firestore.rules`: denies direct browser access; server routes use Firebase Admin SDK.
 
-Open http://localhost:3000.
+## Environment variables
 
-## 2. Firebase setup
+The existing Vercel environment variables are reused. No new environment variables are required by these features. Keep all secrets server-side:
 
-1. Create a project at https://console.firebase.google.com/
-2. Add a Web App in Project settings.
-3. Enable Authentication > Sign-in method > Google.
-4. Create a Cloud Firestore database.
-5. In Project settings > Service accounts, generate a private key.
-6. Base64-encode the complete service-account JSON and place it in `FIREBASE_SERVICE_ACCOUNT_BASE64`.
-7. Copy the Firebase Web App config values into the `NEXT_PUBLIC_FIREBASE_*` variables.
-8. Publish `firestore.rules` to Firestore.
+- `FIREBASE_SERVICE_ACCOUNT_BASE64`
+- `GOOGLE_CLIENT_SECRET`
+- `TOKEN_ENCRYPTION_KEY`
+- `OAUTH_STATE_SECRET`
 
-To base64-encode the service account JSON:
-- macOS/Linux: `base64 -i service-account.json | tr -d '\\n'`
-- PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes('service-account.json'))`
+The Firebase web API key and web app identifiers use the existing `NEXT_PUBLIC_FIREBASE_*` variables.
 
-Never commit the service account JSON or `.env.local`.
+## Firestore
 
-## 3. Google Calendar OAuth setup
+The app stores data under:
 
-1. Open https://console.cloud.google.com/
-2. Create/select a Google Cloud project.
-3. Enable **Google Calendar API** and **Google People API** (the latter supplies the connected account email).
-4. Configure Google Auth Platform / OAuth consent screen.
-5. For initial testing, add both Google account email addresses as test users if the app is in Testing mode.
-6. Create an OAuth Client ID of type **Web application**.
-7. Add authorized redirect URI:
-   - Local: `http://localhost:3000/api/calendar/callback`
-   - Production: `https://YOUR-VERCEL-DOMAIN/api/calendar/callback`
-8. Put the client ID and client secret in `.env.local`.
-9. Set `GOOGLE_REDIRECT_URI` to the exact redirect URI used above.
+`users/{firebaseUid}/{collection}/{documentId}`
 
-The app requests Calendar events access plus OpenID/email identity. The user authorizes the personal and work accounts separately using the two connection buttons. Use an OAuth consent screen configuration appropriate for your deployment and review Google's verification requirements before public distribution.
+Allowed collections: `goals`, `tasks`, `projects`, `habits`, `finances`, `weeklyReviews`.
 
-## 4. Generate server secrets
-
-Generate a 32-byte encryption key and a separate random OAuth state secret. Example with Node:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
-node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
-```
-
-Put the first output in `TOKEN_ENCRYPTION_KEY` and the second in `OAUTH_STATE_SECRET`.
-
-## 5. Deploy
-
-1. Push this project to a private GitHub repository.
-2. Import the repository into Vercel.
-3. Add every `.env.local` variable to Vercel Project Settings > Environment Variables.
-4. Set `APP_URL` to your production URL.
-5. Set `GOOGLE_REDIRECT_URI` to the production callback URL.
-6. Add the production callback URL to the Google OAuth client's authorized redirect URIs.
-7. Deploy.
-
-## Security and product notes
-
-- Calendar refresh tokens are encrypted before being saved to Firestore.
-- The encryption key, Firebase Admin service account, and Google client secret must remain server-only environment variables.
-- Do not add a `NEXT_PUBLIC_` prefix to secrets.
-- Do not commit `.env.local`, service-account JSON, OAuth client secrets, or encryption keys.
-- This starter stores one personal and one work Google account per signed-in dashboard user.
-- It currently reads upcoming events and creates events. Editing/deleting events, recurrence, conflict handling, token revocation, sync jobs, audit logs, and robust error handling should be implemented and tested before relying on it for critical scheduling.
-- Google OAuth scopes and app publishing/testing status should be reviewed before inviting other users.
+The API only accepts these collection names, verifies the signed-in Firebase ID token on every request, and uses the verified UID to scope reads and writes. Calendar refresh tokens remain in the separate server-only `calendarConnections` collection.
