@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Calendar OAuth refresh tokens are accessed only by trusted server code
+    // using Firebase Admin SDK. Do not expose calendarConnections to clients.
+    match /users/{userId}/calendarConnections/{connectionId} {
+      allow read, write: if false;
+    }
+    // User-owned app data. Expand with schema validation before production.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
