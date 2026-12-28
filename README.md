@@ -60,3 +60,16 @@ The interface includes responsive layouts for phone and tablet widths, horizonta
 ## Build fix included in this package
 
 `app/manifest.ts` declares PWA icon purposes as separate valid values (`any` and `maskable`). Do not combine them into the string `"any maskable"`; that value fails Next.js TypeScript validation.
+
+
+## Centralized dashboard redesign
+
+- Main navigation is simplified to Today, Work, Content, Personal, and Finances.
+- Work contains shortcuts to projects, tasks, calendars, meeting notes, Salesforce Vault, follow-ups, and career growth.
+- Content Studio and Content Calendar use the same Firestore collection so records are not duplicated.
+- Personal groups books, movies and series, wishlist, travel, board games, goals, habits, and weekly review.
+- Today includes Quick Capture, daily priorities, calendar preview, follow-ups, and content/project highlights.
+- Desktop uses a burgundy editorial sidebar and hero banner; mobile uses a compact header and fixed bottom navigation.
+- Existing Firebase authentication, Firestore API routes, and separate Google Calendar connections are preserved.
+
+The dashboard is responsive by CSS design, but this package still needs a full `npm run build` and real-device testing after installation.
