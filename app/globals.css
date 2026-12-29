@@ -616,3 +616,15 @@ body{background:#f8f1e9;color:var(--ink)}
 .debt-total-preview strong{font:24px 'Playfair Display',Georgia,serif;color:#70263d}
 .debt-total-preview small{font-size:10px;color:#887970}
 .debt-progress>small{display:block;color:#89766f;margin:5px 0}
+
+
+/* Jules HQ — actionable next-seven-days overview */
+.attention-panel{margin:0 0 14px;padding:17px 19px;border:1px solid #eadfd6;border-radius:18px;background:linear-gradient(120deg,#fffaf5,#f8f0e8);box-shadow:0 4px 13px #48252b08}
+.attention-panel .section-heading{margin-bottom:9px}
+.attention-panel .section-heading h3{font:21px 'Playfair Display',Georgia,serif;color:#401824;margin:3px 0 0}
+.attention-count{font-size:10px;color:#70263d;background:#f2e3e1;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.attention-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.attention-row{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 2px;border-top:1px solid #eee3dc;background:transparent;text-align:left;color:var(--ink)}
+.attention-marker{width:8px;height:8px;border-radius:50%;background:#b58a55;flex:0 0 8px}.attention-marker.urgent{background:#a94442}
+.attention-copy{display:grid;gap:3px;min-width:0;flex:1}.attention-copy b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.attention-copy small{font-size:10px;color:var(--muted)}.attention-arrow{color:#8c6c70;font-size:15px}
+@media(max-width:650px){.attention-panel{padding:14px}.attention-list{grid-template-columns:1fr}.attention-row{padding:11px 2px}}

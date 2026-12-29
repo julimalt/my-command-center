@@ -86,3 +86,9 @@ Content Studio currently stores planned content and platform metadata. Direct pu
 - Register Payment continues to record each actual payment as an Expense and atomically reduces the debt's remaining balance in the existing Firestore transaction.
 - Debt cards show original total, remaining balance, paid amount, payment frequency, number of payments and payment amount.
 - Existing one-off debts remain supported by using their amount and a single payment.
+
+
+## Today — next-seven-days attention panel
+- Added a compact actionable panel to Today that brings together open tasks, follow-ups, upcoming payments and planned content due within the next seven days.
+- Items are sorted by date, visually distinguish overdue items, and open the relevant section when selected.
+- The panel only uses existing Firestore-backed records already loaded by the app; no new collections, permissions, API routes, integrations or environment variables are introduced.
