@@ -431,3 +431,37 @@ body{background:#f8f1e9;color:var(--ink)}
 .juli-hero .eyebrow{color:#8a5260!important}
 @keyframes julesFadeIn{from{opacity:0}to{opacity:1}}
 @media(max-width:700px){.jules-modal-backdrop{padding:12px;align-items:flex-end}.jules-modal-card{max-height:88vh;border-radius:22px 22px 14px 14px;padding:18px}.quick-add-modal{grid-template-columns:1fr 1fr}.event-form{left:50%;top:auto;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);max-height:78vh}.event-detail-grid{grid-template-columns:1fr}}
+
+
+/* Jules HQ — refined section banners and Language Learning Lab */
+.space-banner{
+  position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;
+  min-height:150px!important;overflow:hidden!important;padding:26px 30px!important;
+  border:1px solid #e8d8cd!important;border-radius:22px!important;
+  background:linear-gradient(112deg,#f7eae2 0%,#fbf3ea 54%,#e9eee5 100%)!important;
+  box-shadow:0 8px 24px rgba(74,37,43,.055)!important;
+}
+.space-banner:after{content:"✦  ✧  ✦";position:absolute;right:28px;bottom:16px;color:#a47778;font:26px Georgia,serif;letter-spacing:10px;opacity:.5;pointer-events:none}
+.space-banner .eyebrow{color:#8b5963!important;font-size:9px!important;letter-spacing:.18em!important;font-weight:700}
+.space-banner h3{position:relative;z-index:1;margin:8px 0 5px!important;color:#48202b!important;font:clamp(25px,3vw,34px) 'Playfair Display',Georgia,serif!important;line-height:1.15}
+.space-banner p{position:relative;z-index:1;max-width:650px;margin:0!important;color:#796a63!important;font-size:13px!important;line-height:1.65}
+.content-studio-hero{min-height:175px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;padding:28px 32px!important;background:linear-gradient(112deg,#f6e6e0 0%,#fbf2e9 52%,#e8eee5 100%)!important;border:1px solid #e8d8cd!important;border-radius:22px!important;box-shadow:0 8px 24px rgba(74,37,43,.055)!important}
+.content-studio-hero:before{content:"";position:absolute;width:220px;height:220px;right:15%;top:-120px;border:1px solid rgba(112,38,61,.13);border-radius:50%;box-shadow:0 0 0 22px rgba(112,38,61,.035),0 0 0 44px rgba(112,38,61,.025);pointer-events:none}
+.content-studio-hero:after{right:32px;bottom:15px;color:#9d6b72;font-size:30px}
+.content-studio-hero>div:first-child{position:relative;z-index:1}
+.content-studio-hero .content-hero-actions{position:relative;z-index:2}
+.language-learning-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:170px;padding:26px 30px!important;background:linear-gradient(112deg,#f5e6df,#fbf2e9 55%,#e7eee5)!important;border:1px solid #e8d8cd!important;border-radius:22px!important;box-shadow:0 8px 24px rgba(74,37,43,.055)!important}
+.language-learning-banner h3{font:clamp(25px,3vw,34px) 'Playfair Display',Georgia,serif;color:#48202b;margin:8px 0 5px}
+.language-learning-banner p{max-width:560px;color:#796a63;font-size:13px;line-height:1.6;margin:0}
+.language-learning-actions{display:flex;flex-direction:column;gap:9px;min-width:185px;position:relative;z-index:2}
+.language-learning-actions a{display:block;padding:11px 14px;border-radius:12px;background:#fffaf5;border:1px solid #e8d8cd;color:#70263d;text-decoration:none;font-size:12px;font-weight:650}
+.language-learning-actions a:hover,.language-resource-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(74,37,43,.09)}
+.language-resource-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.language-resource-card{display:flex;flex-direction:column;gap:8px;min-height:135px;padding:16px;border-radius:16px;border:1px solid #e8d8cd;background:#fffaf5;text-decoration:none;color:#48202b;transition:transform .16s ease,box-shadow .16s ease}
+.language-resource-card span{font-size:9px;letter-spacing:.13em;color:#956b70;font-weight:700}
+.language-resource-card b{font:17px 'Playfair Display',Georgia,serif}
+.language-resource-card small{font-size:11px;line-height:1.5;color:#796a63}
+.language-learning-hint{margin:5px 2px 18px;color:#85766e;font-size:11px;line-height:1.55}
+.spaces-grid.module-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+@media(max-width:900px){.language-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.language-learning-banner{align-items:flex-start;flex-direction:column}.language-learning-actions{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:700px){.space-banner{min-height:130px!important;padding:20px!important}.space-banner:after{right:16px;bottom:10px}.content-studio-hero{align-items:flex-start!important;flex-direction:column!important;padding:22px!important}.content-studio-hero .content-hero-actions{width:100%}.language-learning-banner{padding:20px!important}.language-resource-grid{grid-template-columns:1fr 1fr}.spaces-grid.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}}

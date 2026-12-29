@@ -46,3 +46,13 @@ Content Studio currently stores planned content and platform metadata. Direct pu
 
 ## Build syntax correction
 - Closed the calendar event-creation modal backdrop wrapper in `app/page.tsx`. This fixes the JSX structure around the event form and event-detail modal.
+
+
+## Language Learning and banner refinement
+
+- Removed Weekly Review from the Personal dashboard.
+- Reordered the six Personal modules so Languages is the final card, producing a 3-by-2 desktop grid.
+- Added a Language Learning Lab with cross-language starting resources for lessons, pronunciation, native audio and vocabulary (Duolingo, YouGlish, Forvo and Anki).
+- Expanded each language record with study material, pronunciation practice, vocabulary, resources and a weekly plan.
+- Refined Work, Personal and Content Studio banners with consistent spacing, typography, contrast and responsive behavior.
+- The external learning resources open their own websites; the app stores the learner's notes and plans and does not claim to generate audio or lessons automatically.
