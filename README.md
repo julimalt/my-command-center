@@ -1,37 +1,21 @@
-# JULI HQ — UX refinement update
+# Jules HQ — Editorial Update (No Storage)
 
-Esta actualización mejora la experiencia de uso sin cambiar el esquema de datos de Firestore ni las conexiones existentes.
+Actualización incremental para el proyecto existente Jules HQ (Next.js + Firebase). Esta versión conserva el dashboard, Work, Content Studio, Personal, Finances, Google Calendar, Salesforce Vault, Meeting Notes, Follow-ups, búsqueda, exportaciones CSV y backup JSON manual.
 
-## Archivos incluidos
+## Decisión de infraestructura
 
-- `app/page.tsx`: calendario día/semana/mes, formulario visual para eventos, navegación de regreso, mejoras de Personal, Content Studio y Content Calendar, búsquedas por sección y Quick Capture corregido.
-- `app/globals.css`: ajustes de interfaz, formularios, calendario, mobile y banner.
-- `app/api/calendar/events/route.ts`: permite consultar eventos por rango de fechas para que las vistas semanal y mensual muestren el período elegido.
-- `public/juli-hero.jpg`: banner limpio sin texto incrustado, recorte ni avatar superpuesto.
-- Logo e íconos existentes de JULI HQ.
+Esta versión NO incluye Firebase Storage ni carga de adjuntos. No requiere habilitar Storage, configurar buckets ni agregar variables de entorno nuevas.
 
-## Cómo aplicar
+## Backup disponible
 
-1. Descomprimir el ZIP.
-2. Copiar el contenido de `mcc-update` al repositorio, respetando las rutas.
-3. Reemplazar los archivos existentes que tengan la misma ruta.
-4. No borrar ni reemplazar `lib/`, las demás rutas de `app/api/calendar/`, `app/api/data/`, `package.json`, `tsconfig.json` ni las variables de entorno de Vercel.
-5. Hacer commit en `main` y revisar el build en Vercel.
+Se conserva la exportación manual JSON desde el botón Backup/Export JSON de Jules HQ y la exportación CSV por sección. Descargá periódicamente el JSON y guardalo en un lugar seguro.
 
-## Comportamiento
+El backup automático en la nube queda fuera de esta versión: para hacerlo de forma real y segura hace falta elegir un destino independiente y configurar su acceso. No se simula un backup automático dentro de la misma base de datos.
 
-- El calendario abre en vista semanal; también permite día y mes.
-- Se pueden navegar períodos anteriores y siguientes. Al cambiar de período, la app solicita ese rango a Google Calendar.
-- Crear un evento usa campos visuales de título, calendario, fecha, hora de inicio y fin; ya no pide ingresar fechas ISO manualmente.
-- Content Calendar comparte la colección `contentStudio` existente; no duplica registros.
-- Personal conserva la colección `personal` y agrega filtros por tipo. Los registros existentes no se migran ni se eliminan.
+## Aplicar
+
+Copiá el contenido de `mcc-update` al repositorio existente, respetando las rutas y reemplazando los archivos coincidentes. No borres `lib/`, las rutas existentes de Google Calendar ni las variables de entorno actuales. No reemplaces archivos de configuración que no estén incluidos en este paquete.
 
 ## Validación
 
-Se verificó la transpilación sintáctica de los archivos TypeScript/TSX y la integridad del ZIP. No se pudo ejecutar un build completo de Next.js porque la instalación de dependencias agotó el tiempo disponible. El build de Vercel debe confirmarse después de subir los archivos.
-
-## Additional polish update
-- Added image lookup for books (Open Library), movies (Apple iTunes Search) and series (TVmaze). Select a returned cover/poster to save its image URL with the Personal item.
-- Added debt tracking with remaining balance, cumulative partial payments and payment history stored on the finance record.
-- Improved search icon visibility, content status spacing, banner contrast, Personal cover display and debt progress presentation.
-- The media lookup requires an internet connection when the user searches; selected image URLs are stored in Firestore with the Personal record.
+Revisar el build completo con `npm run build` en el repositorio completo y luego probar autenticación, calendario, operaciones de datos y exportaciones.

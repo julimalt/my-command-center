@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "JULI HQ — Your Personal Headquarters",
-    short_name: "JULI HQ",
+    name: "Jules HQ — Your Personal Headquarters",
+    short_name: "Jules HQ",
     description: "Your personal and professional space, all in one orbit.",
     start_url: "/",
     display: "standalone",

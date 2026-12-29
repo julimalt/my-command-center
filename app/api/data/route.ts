@@ -4,7 +4,7 @@ import { db } from "@/lib/firebaseAdmin";
 import { requireUser } from "@/lib/serverAuth";
 
 export const runtime = "nodejs";
-const ALLOWED = new Set(["goals", "tasks", "projects", "habits", "finances", "weeklyReviews", "inbox", "contentStudio", "career", "personal", "salesforceVault", "meetingNotes", "followUps"]);
+const ALLOWED = new Set(["goals", "tasks", "projects", "habits", "finances", "weeklyReviews", "inbox", "contentStudio", "career", "personal", "salesforceVault", "meetingNotes", "followUps", "attachments", "settings"]);
 const MAX_TEXT = 5000;
 
 function clean(value: unknown): unknown {
