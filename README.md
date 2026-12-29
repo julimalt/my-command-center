@@ -92,3 +92,10 @@ Content Studio currently stores planned content and platform metadata. Direct pu
 - Added a compact actionable panel to Today that brings together open tasks, follow-ups, upcoming payments and planned content due within the next seven days.
 - Items are sorted by date, visually distinguish overdue items, and open the relevant section when selected.
 - The panel only uses existing Firestore-backed records already loaded by the app; no new collections, permissions, API routes, integrations or environment variables are introduced.
+
+## UX refinement — modal-first creation, Personal drill-down and banners
+- Creation and editing forms use the shared fixed modal overlay; calendar event creation uses the same modal card treatment.
+- Personal category cards now open a focused category view with a clear Back to Personal action. The category view hides the dashboard cards so the selected section is the focus.
+- The create action inside a Personal category preselects that category in the form.
+- Work, Personal, Content Studio and Language Learning banners have a final visual reset with explicit warm color gradients, spacing, stacking and mobile layouts to prevent overlapping content.
+- No new Firebase collections, permissions, or environment variables are introduced.
