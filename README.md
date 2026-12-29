@@ -19,3 +19,26 @@ Copiá el contenido de `mcc-update` al repositorio existente, respetando las rut
 ## Validación
 
 Revisar el build completo con `npm run build` en el repositorio completo y luego probar autenticación, calendario, operaciones de datos y exportaciones.
+
+
+## Interaction and calendar refinements
+
+- Item creation/edit forms and Quick Add open as centered modal dialogs instead of expanding inline.
+- Calendar events are clickable and open a detail modal with date, time, source calendar, and a Google Calendar link when available.
+- Removed Habits from the Personal dashboard navigation and weekly summary display; existing stored habit data is left untouched.
+- Refreshed Content Studio and section banners with a warmer, more visual editorial treatment.
+- No Firebase Storage, attachments, or new environment variables are introduced.
+
+
+## Finance, personal library and learning updates
+
+- Removed number/current installment inputs and installment labels from finance entries.
+- Debt is included as a negative liability in the income-minus-expenses balance calculation.
+- Added liability/debt categories (credit card debt, personal loan, bank loan, taxes and other debt).
+- Combined Movies and Series into one Personal library category while retaining compatibility with existing saved records.
+- Added a Language Learning space with level, goals, weekly practice, resources and notes.
+- Career & Growth remains in Work as a professional development tracker for skills, courses, certifications, feedback and career goals.
+
+## Social platform connections
+
+Content Studio currently stores planned content and platform metadata. Direct publishing/analytics integrations are not enabled by this update. Instagram publishing requires eligible professional accounts and Meta app permissions; TikTok publishing requires TikTok developer app approval and Content Posting API access. Connections should be implemented with OAuth and server-side token storage, starting with account linking and then adding supported publishing/analytics features.

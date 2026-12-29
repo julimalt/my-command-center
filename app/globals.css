@@ -397,3 +397,37 @@ body{background:#f8f1e9;color:var(--ink)}
  .dashboard-week-progress>strong{flex-basis:90px;height:90px}
  .juli-main{padding-bottom:110px}
 }
+
+
+/* Jules HQ — modal-first interaction and calmer editorial banners */
+.jules-modal-backdrop{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(48,27,31,.42);backdrop-filter:blur(5px);animation:julesFadeIn .16s ease-out}
+.jules-modal-card{width:min(720px,100%);max-height:min(86vh,900px);overflow:auto;margin:0;border:1px solid #eadbd0;border-radius:22px;background:#fffaf5;box-shadow:0 24px 80px #2b121b45;padding:24px}
+.jules-modal-card .section-heading{position:sticky;top:-24px;z-index:2;background:#fffaf5;padding:5px 0 14px}
+.quick-add-backdrop{z-index:130}
+.quick-add-modal{width:min(620px,100%);margin:0;padding:22px;border:1px solid #eadbd0;border-radius:23px;background:#fffaf5;box-shadow:0 24px 80px #2b121b45;grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick-add-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.quick-add-heading h3{font:25px 'Playfair Display',Georgia,serif;color:#401824;margin:4px 0}
+.quick-add-modal button:not(.button-light){min-height:88px;border-radius:16px;background:linear-gradient(140deg,#f7e8e4,#f4eadc);border:1px solid #eadbd0;transition:transform .16s ease,box-shadow .16s ease}
+.quick-add-modal button:not(.button-light):hover{transform:translateY(-2px);box-shadow:0 8px 18px #70263d14}
+.event-form{position:fixed;z-index:125;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 32px));max-height:85vh;overflow:auto;box-shadow:0 24px 80px #2b121b45;border:1px solid #eadbd0;border-radius:22px;background:#fffaf5}
+.event-detail-modal{width:min(560px,100%)}
+.event-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.event-detail-grid>div{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:#f7eee7}
+.event-detail-grid small{color:#897a72;font-size:11px}.event-detail-grid b{color:#401824;font-size:14px}
+.calendar-event{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;cursor:pointer;border:0}
+.calendar-event:hover{filter:brightness(.97);outline:1px solid #d8b8bd}
+.month-day span[role="button"]{display:block;cursor:pointer;padding:3px 5px;border-radius:6px;background:#f1e2e3;margin-top:3px}
+.month-day span[role="button"]:hover{background:#e7cdd1}
+.content-studio-hero{position:relative;overflow:hidden;border:1px solid #eadbd0;border-radius:23px;padding:28px;background:radial-gradient(circle at 85% 15%,#ead3d0 0,transparent 32%),linear-gradient(120deg,#f4e6dc 0%,#f8eee6 48%,#e8ece4 100%);box-shadow:0 8px 24px #48252b0b}
+.content-studio-hero:after{content:"✦  ✧  ✦";position:absolute;right:28px;bottom:15px;color:#9b6a72;font:28px Georgia,serif;letter-spacing:12px;opacity:.55}
+.content-studio-hero h3{font:clamp(28px,4vw,38px) 'Playfair Display',Georgia,serif;color:#401824;margin:8px 0}
+.content-studio-hero p{color:#806f68;max-width:520px}
+.content-studio-hero .eyebrow{color:#8a5260;letter-spacing:.16em}
+.content-studio-hero .content-hero-actions{position:relative;z-index:1}
+.space-intro-panel{background:linear-gradient(115deg,#f3e6dc,#f8f1e9 65%,#e9ece4);border:1px solid #eadbd0;box-shadow:none}
+.juli-hero{background:transparent!important;color:#401824!important;box-shadow:none!important;border:0!important}
+.juli-hero h2{color:#401824!important}
+.juli-hero p{color:#806f68!important}
+.juli-hero .eyebrow{color:#8a5260!important}
+@keyframes julesFadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.jules-modal-backdrop{padding:12px;align-items:flex-end}.jules-modal-card{max-height:88vh;border-radius:22px 22px 14px 14px;padding:18px}.quick-add-modal{grid-template-columns:1fr 1fr}.event-form{left:50%;top:auto;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);max-height:78vh}.event-detail-grid{grid-template-columns:1fr}}
