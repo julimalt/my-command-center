@@ -1,19 +1,38 @@
-# Jules HQ — Mobile navigation update
+# Jules HQ — UX & Visual Refresh
 
-Incremental update for the existing Jules HQ repository.
+Consolidated incremental update for the existing Jules HQ repository.
 
 ## Included
-- Adds a direct **Idiomas** destination to the desktop navigation.
-- Adds **Idiomas** immediately to the left of the central Quick Add (+) button in the mobile bottom navigation.
-- Uses a seven-column responsive layout for Today, Work, Idiomas, Quick Add, Content, Personal and Finanzas.
-- Keeps the existing Quick Add behavior and Firebase data model.
-- Removes the duplicate lower **Add transaction** button from the Finances section; the prominent **New transaction** action remains in the finance banner.
-- Uses Buenos Aires local calendar dates when filtering and ordering upcoming dashboard events, to avoid displaying events that have already passed due to UTC date shifts.
+
+### Functional fixes
+- Adds `languages` to the server-side allowlist for the authenticated data API. This fixes the `Invalid data section.` error that prevented language records from loading or saving.
+- Renders the Personal create/edit form as a modal. Previously the Personal section opened the form state but did not render the form, so its Create action appeared not to work.
+- Keeps the shared modal-first ItemForm for content, finance, tasks, language goals and other configured sections.
+- Expands Quick Capture with meeting notes, language goals and quick notes in addition to tasks, content, personal items, finance entries and events.
+- Keeps event date matching aligned to the Buenos Aires local calendar day.
+
+### Visual refresh
+- Reworks the mobile header/search layout into normal document flow to prevent the title and search bar from overlapping.
+- Applies a consistent Soft Academia visual system with burgundy, dusty rose, sage and champagne accents.
+- Refreshes module cards, Today cards, section banners, forms and mobile navigation spacing.
+- Preserves the seven-item mobile navigation with Idiomas immediately beside the central plus button.
+
+### Language Lab
+- Adds a learning progress field to language goals.
+- Adds an in-app vocabulary practice area with interactive flashcards based on the user's saved vocabulary.
+- Vocabulary format: one entry per line, e.g. `word - meaning or example`.
+- Adds direct access to edit lessons and vocabulary from each language card.
+
+### Existing behavior preserved
+- Existing Firebase collections and authenticated API model; no new collection or environment variable required.
+- Existing Google Calendar connection routes and OAuth behavior.
+- Existing Finance and debt-payment logic.
+- Existing book tracker, content planner and backup/export behavior.
 
 ## Apply
 Copy the contents of `mcc-update` over the existing repository, replacing matching files. Do not delete files that are not included in this incremental update. Commit to `main` and let Vercel deploy.
 
-No new environment variables, Firebase collections, or permissions are required.
-
 ## Validation
-ZIP integrity and TSX syntax were checked. A complete Next.js build was not run because the full repository dependencies and project manifest are not included in this incremental package.
+- ZIP integrity checked.
+- TypeScript/TSX syntax transpilation checked with zero syntax diagnostics for `app/page.tsx` and `app/api/data/route.ts`.
+- A complete Next.js production build was not run because the incremental package does not contain the full repository, package manifest, or installed dependencies.

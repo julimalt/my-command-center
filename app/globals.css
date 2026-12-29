@@ -661,3 +661,65 @@ body{background:#f8f1e9;color:var(--ink)}
   .mobile-bottom-nav .mobile-plus{grid-column:auto!important;grid-row:auto!important;justify-self:center!important;align-self:center!important;display:flex!important;flex:initial!important;width:44px!important;height:44px!important;min-width:44px!important;margin-top:-19px!important;padding:0!important;border:4px solid var(--paper)!important;border-radius:50%!important;background:#70263d!important;color:white!important;font-size:25px!important;line-height:1!important}
 }
 @media(max-width:380px){.mobile-bottom-nav>button:not(.mobile-plus) small{font-size:7px!important}.mobile-bottom-nav .mobile-plus{width:40px!important;height:40px!important;min-width:40px!important}}
+
+/* Jules HQ UX & Visual Refresh — consolidated layout layer */
+:root{--jules-wine:#70263d;--jules-rose:#f1dfdf;--jules-sage:#e7ede5;--jules-champagne:#f2e5d6;--jules-paper:#fbf6ef;--jules-ink:#401f2b}
+.juli-main{min-width:0;overflow-x:clip;background:var(--jules-paper)}
+/* Keep the hero, account controls and search in normal document flow. This prevents the mobile overlap visible in the previous screenshots. */
+.juli-hero,.juli-hero-compact{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;min-height:150px;margin:0 0 14px;padding:22px 24px;border:1px solid #eadbd0!important;border-radius:22px;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,.34) 0 9%,transparent 9.5%),linear-gradient(115deg,#4a202f 0%,#713449 56%,#9a6c70 100%)!important;color:#fff8f2!important;overflow:hidden;box-shadow:0 12px 30px rgba(72,32,47,.12)!important}
+.juli-hero:after{content:"✦  ✧  ◌  ✦";position:absolute;right:24px;bottom:14px;color:#f2d9c7;font:26px Georgia,serif;letter-spacing:10px;opacity:.65;pointer-events:none}
+.juli-hero-copy{position:relative;z-index:1;max-width:720px}.juli-hero .eyebrow{display:block;color:#f2d9d5!important}.juli-hero h2,.juli-hero-compact h2{color:#fff8f2!important;font:clamp(29px,4vw,42px)/1.12 'Playfair Display',Georgia,serif!important;margin:8px 0 5px!important}.juli-hero p{color:#f8e9e5!important;max-width:620px}.juli-hero-meta{position:relative;z-index:1}.juli-hero .date-pill{background:#fffaf51c;color:#fff8f2;border-color:#ffffff40}
+.juli-topbar{position:relative!important;inset:auto!important;margin:0 0 12px!important;min-height:38px;padding:0!important;pointer-events:auto!important;justify-content:flex-end}
+.juli-search{position:relative!important;inset:auto!important;z-index:8;max-width:100%!important;width:100%;margin:0 0 18px!important}
+.juli-search .global-search{min-height:48px;padding:13px 18px 13px 46px!important;border-radius:16px!important;border:1px solid #e7d8cf!important;background-color:#fffdfa!important;box-shadow:0 5px 18px rgba(65,31,43,.055)!important;font-size:14px!important}
+.back-button{display:inline-flex;margin:0 0 10px!important;background:#fffaf51f!important;color:#fff8f2!important;border:1px solid #ffffff40!important;padding:8px 13px!important}
+/* Modern card system: clearer hierarchy, softer tints and consistent hover/focus. */
+.juli-main .panel,.module-card,.language-resource-card,.language-card{border:1px solid #eadbd0;border-radius:20px;box-shadow:0 8px 24px rgba(65,31,43,.045)}
+.juli-main .panel{background:#fffaf5}
+.module-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.module-card{position:relative;min-height:150px;padding:19px;background:linear-gradient(145deg,#fffaf5,#f6ece5);text-align:left;overflow:hidden}
+.module-card:nth-child(3n+2){background:linear-gradient(145deg,#f8eeee,#f2e4e3)}
+.module-card:nth-child(3n){background:linear-gradient(145deg,#f0f3ed,#e8eee5)}
+.module-card:after{content:"✧";position:absolute;right:16px;top:10px;color:#9c6874;font:30px Georgia,serif;opacity:.45}
+.module-card b{font:21px 'Playfair Display',Georgia,serif;color:#48202b}.module-card small{max-width:90%;font-size:12px;line-height:1.55}.module-card span{margin-top:auto}
+.metric-grid .metric,.dashboard-feature-card{border-radius:20px!important}
+.juli-metrics .metric:nth-child(1){background:#f3e5d6}.juli-metrics .metric:nth-child(2){background:#e8eee5}.juli-metrics .metric:nth-child(3){background:#f1e1e2}.juli-metrics .metric:nth-child(4){background:#efe5d9}
+.dashboard-feature-card{background:linear-gradient(145deg,#fffaf5,#fbf5ee)!important}
+.dashboard-feature-card .section-heading h3{font-size:23px}
+.dashboard-event-row{padding:14px 0;border-bottom:1px solid #eee2d8}
+/* Banners share one visual language but retain their own color identity. */
+.space-banner,.space-intro-panel.space-banner{position:relative;isolation:isolate;display:block;min-height:175px;padding:28px 30px!important;overflow:hidden;background:linear-gradient(112deg,#f3e4dc 0%,#fbf1e7 52%,#e7eee5 100%)!important;border:1px solid #e5d2c7!important;border-radius:24px!important}
+.space-banner:before,.language-learning-banner:before,.content-studio-hero:before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:8%;top:-105px;border:1px solid rgba(112,38,61,.18);border-radius:50%;box-shadow:0 0 0 20px rgba(112,38,61,.035),0 0 0 42px rgba(112,38,61,.025),0 0 0 66px rgba(112,38,61,.018);pointer-events:none}
+.space-banner:after{content:"✦  ✧  ♡";position:absolute;right:28px;bottom:16px;color:#9c6874;font:29px Georgia,serif;letter-spacing:9px;opacity:.55;pointer-events:none}
+.space-banner h3,.space-intro-panel h3{position:relative;z-index:1;color:#48202b!important;font:clamp(26px,3.5vw,36px) 'Playfair Display',Georgia,serif!important;margin:8px 0!important}.space-banner p{position:relative;z-index:1;color:#796a63!important;max-width:650px;line-height:1.65}
+.content-studio-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#f3e2df,#fbf0e7 55%,#e8eee5)!important}
+.language-learning-banner{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#f1dfdf,#f8ebdf 55%,#e5eee5)!important}
+.language-learning-banner h3{font-size:clamp(27px,3.5vw,36px)!important}
+/* Consistent modal behavior for create/edit forms and event dialogs. */
+.jules-modal-backdrop{z-index:200!important;padding:18px!important;background:rgba(43,24,31,.52)!important;backdrop-filter:blur(7px)!important}
+.jules-modal-card{width:min(760px,100%)!important;max-height:min(88dvh,920px)!important;overflow:auto!important;background:#fffaf5!important;border:1px solid #eadbd0!important;border-radius:24px!important;box-shadow:0 28px 90px rgba(35,15,25,.28)!important}
+.jules-modal-card .section-heading{position:sticky;top:-19px;z-index:5;background:#fffaf5;padding:8px 0 14px}
+.item-form{margin:0!important}.item-form .form-grid{gap:15px}.item-form .form-grid label{font-size:12px;color:#715f59}.item-form input,.item-form select,.item-form textarea{min-height:46px;border-radius:13px!important;border:1px solid #e7d8cf!important;background:#fffefd!important;padding:12px 14px!important}.item-form textarea{min-height:100px}
+/* Language Lab becomes an active study space, not only a directory of external links. */
+.language-progress-wrap{margin:15px 0}.language-progress-label{display:flex;justify-content:space-between;align-items:center;color:#8b6b6d;font-size:10px;letter-spacing:.08em}.language-progress{height:8px;margin-top:7px;background:#efe3dc;border-radius:99px;overflow:hidden}.language-progress span{display:block;height:100%;background:linear-gradient(90deg,#70263d,#b47b83);border-radius:99px}
+.language-study-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}.language-study-actions button{padding:10px 14px;font-size:12px}.language-practice-panel{margin-top:18px;padding:20px;border:1px solid #e8d7cf;border-radius:22px;background:linear-gradient(145deg,#fffaf5,#f4e9e3);box-shadow:0 10px 28px rgba(65,31,43,.06)}
+.flashcard{display:grid;place-items:center;gap:14px;min-height:210px;margin:16px 0;padding:26px;text-align:center;border:1px solid #eadbd0;border-radius:20px;background:radial-gradient(circle at 85% 15%,#f1dfdf,transparent 35%),#fffdf9;cursor:pointer}.flashcard small{color:#9b6974;font-size:10px;letter-spacing:.15em}.flashcard strong{font:clamp(25px,4vw,36px) 'Playfair Display',Georgia,serif;color:#48202b}.flashcard span{font-size:12px;color:#897b73}.flashcard-controls{display:flex;justify-content:space-between;gap:10px}.language-practice-empty{padding:20px;border-radius:16px;background:#f8eee8}.language-practice-empty p{font-size:13px;color:#806f68;line-height:1.6}
+/* Notifications and quick capture remain reachable on every page. */
+.notification-panel{border-color:#e6d5cc;background:linear-gradient(145deg,#fffaf5,#f6ece5)}.notification-row{border-radius:12px}.mobile-quick-menu{z-index:220!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));padding:12px;border:1px solid #e7d8cf;border-radius:20px;background:#fffaf5;box-shadow:0 18px 45px rgba(48,25,34,.2)}.mobile-quick-menu button{min-height:44px;background:#f2e7e2;color:#70263d;border-radius:12px}
+.mobile-bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+@media(max-width:800px){
+ .juli-main{padding:12px 14px calc(112px + env(safe-area-inset-bottom))!important}
+ .juli-hero,.juli-hero-compact{min-height:132px!important;margin:0 0 12px!important;padding:18px 18px 20px!important;border-radius:19px!important;align-items:flex-end!important}
+ .juli-hero h2,.juli-hero-compact h2{font-size:29px!important}.juli-hero p{font-size:12px!important;max-width:90%}
+ .juli-topbar{margin:0 0 10px!important;min-height:34px!important}.juli-search{max-width:100%!important;margin:0 0 14px!important}.juli-search .global-search{font-size:14px!important;min-height:48px!important}
+ .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.module-card{min-height:132px;padding:15px!important}.module-card b{font-size:18px}
+ .language-learning-banner,.content-studio-hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:14px!important;padding:21px!important}
+ .language-learning-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important}.language-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .mobile-bottom-nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:0!important;padding:7px 3px calc(7px + env(safe-area-inset-bottom))!important}
+ .mobile-bottom-nav>button:not(.mobile-plus){min-width:0!important;min-height:48px!important;padding:3px 0!important;gap:3px!important;font-size:9px!important}
+ .mobile-bottom-nav>button:not(.mobile-plus) svg{width:19px!important;height:19px!important}.mobile-bottom-nav>button:not(.mobile-plus) small{font-size:8px!important;line-height:1.05!important;white-space:nowrap}
+ .mobile-bottom-nav .mobile-plus{width:43px!important;height:43px!important;min-width:43px!important;margin-top:-17px!important;border:4px solid var(--jules-paper)!important;font-size:24px!important}
+ .jules-modal-backdrop{align-items:flex-end!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important}.jules-modal-card{max-height:calc(100dvh - 16px - env(safe-area-inset-bottom))!important;width:100%!important;border-radius:22px 22px 14px 14px!important;padding:17px!important}
+ .item-card{gap:12px}.item-actions{flex-wrap:wrap}.flashcard{min-height:185px}
+}
+@media(max-width:390px){.mobile-bottom-nav>button:not(.mobile-plus) small{font-size:7px!important}.mobile-bottom-nav .mobile-plus{width:39px!important;height:39px!important;min-width:39px!important}.module-card{padding:12px!important}.module-card b{font-size:16px}}
