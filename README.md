@@ -42,3 +42,7 @@ Revisar el build completo con `npm run build` en el repositorio completo y luego
 ## Social platform connections
 
 Content Studio currently stores planned content and platform metadata. Direct publishing/analytics integrations are not enabled by this update. Instagram publishing requires eligible professional accounts and Meta app permissions; TikTok publishing requires TikTok developer app approval and Content Posting API access. Connections should be implemented with OAuth and server-side token storage, starting with account linking and then adding supported publishing/analytics features.
+
+
+## Build syntax correction
+- Closed the calendar event-creation modal backdrop wrapper in `app/page.tsx`. This fixes the JSX structure around the event form and event-detail modal.
