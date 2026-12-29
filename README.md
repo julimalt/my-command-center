@@ -56,3 +56,33 @@ Content Studio currently stores planned content and platform metadata. Direct pu
 - Expanded each language record with study material, pronunciation practice, vocabulary, resources and a weekly plan.
 - Refined Work, Personal and Content Studio banners with consistent spacing, typography, contrast and responsive behavior.
 - The external learning resources open their own websites; the app stores the learner's notes and plans and does not claim to generate audio or lessons automatically.
+
+
+## Books reading tracker
+
+- Books now has a dedicated reading shelf with All, Currently reading, Want to read and Finished filters.
+- Added book metadata fields: ISBN, publisher, publication year, language, author, genre, rating, cover URL, page count and dates.
+- Added current-page progress and progress bars, total reading time, page totals and session counts.
+- Added an in-app reading timer with Start reading / Stop & save, plus manual session logging. Sessions update the existing Personal book record in Firestore through the existing data API.
+- Existing Books records remain in the same `personal` collection. No Firebase Storage, new collection, external account or environment variable is required.
+- The timer records elapsed minutes when stopped; page progress is confirmed at save time. Cover lookup remains available through the existing media search flow.
+
+
+## Banner and Language Learning navigation fix
+
+- Personal now opens Languages as a dedicated section from the bottom-right tile of the 3×2 Personal grid; it no longer treats `languages` as a Personal list filter.
+- Added a dedicated LanguageList view for saved language plans, showing level, goal, status, next milestone, weekly practice, study material, pronunciation, vocabulary, resources and weekly plan.
+- Added a clear return-to-Personal action and an Add a language action in the Language Learning banner.
+- Reworked the Work, Personal, Content Studio and Language Learning banners with explicit grid layouts, sizing, spacing, overflow handling and mobile breakpoints to prevent overlapping/offset content.
+- No new collections, Firebase Storage, or environment variables. Language plans continue to use the existing `languages` collection.
+
+
+## Debt schedules and total calculation
+
+- Debt entries now have debt-only fields for payment amount per period and number of payments.
+- Monthly, quarterly or yearly frequency can be selected using the existing Frequency field.
+- The form previews the calculated total (payment amount × number of payments) before saving.
+- For a new debt, the calculated total is stored as the original amount and starting remaining balance; paid amount starts at zero.
+- Register Payment continues to record each actual payment as an Expense and atomically reduces the debt's remaining balance in the existing Firestore transaction.
+- Debt cards show original total, remaining balance, paid amount, payment frequency, number of payments and payment amount.
+- Existing one-off debts remain supported by using their amount and a single payment.
